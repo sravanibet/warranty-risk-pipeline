@@ -7,9 +7,11 @@
 #   3. Learning — tolerance optimization + model training
 #   4. Operate  — score vehicles and explain why
 #
-# Developed by: Noor-E Jannat, PhD Candidate
-#               Industrial & Systems Engineering (ISE) Department
-#               Wayne State University
+# Original prototype: Noor-E Jannat, PhD Candidate
+#                     Industrial & Systems Engineering (ISE) Department
+#                     Wayne State University
+# Quality Monitoring Agent extension: Sravani Bethelly, Research Assistant,
+#                     Wayne State University
 import sys
 from pathlib import Path
 

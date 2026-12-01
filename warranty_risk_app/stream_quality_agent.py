@@ -25,6 +25,8 @@
 # script trains one from simulated data on startup before it starts listening.
 # Once real training data/a model registry exists, replace _bootstrap_model()
 # with loading a previously trained pipeline instead of retraining every run.
+#
+# Author: Sravani Bethelly
 import logging
 import sys
 from pathlib import Path

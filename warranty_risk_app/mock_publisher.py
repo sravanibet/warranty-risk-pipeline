@@ -6,6 +6,8 @@
 #
 # Run:
 #     python mock_publisher.py
+#
+# Author: Sravani Bethelly
 import json
 import logging
 import sys
