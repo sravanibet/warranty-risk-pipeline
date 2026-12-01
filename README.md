@@ -1,5 +1,9 @@
 # Warranty Risk Prediction Prototype
 
+**Original prototype (pipeline stages 1–5):** Noor-E Jannat, May 2026  
+**Quality Monitoring Agent extension (this branch):** Sravani Bethelly, Sep–Nov 2026: agent with four gated phases, Gemini narration with fallback, audit log, live MQTT scoring and alerting, versioned model registry, leakage-free and multi-seed validation, 73-test pytest suite  
+See [Credits](#credits) for details.
+
 > **Project status — Prototype complete.**  
 > All five pipeline stages are implemented, validated in a clean notebook, and modularized into a Python package with an interactive Streamlit UI. This document describes what has been built, how the system works, and how to run it.
 >
@@ -525,7 +529,7 @@ print(pipe.results_df)
 - [x] Versioned model registry (model, scaler, category map, padding layout)
 - [x] Multi-seed validation (mean ± std) with a baseline comparison
 - [x] Shared categorical encoding and fit/transform `Preprocessor`
-- [x] pytest suite
+- [x] pytest suite: 73 tests covering the MQTT listener, live scoring, model registry, leakage-free evaluation, preprocessing, encoding/padding, config and data validation, feedback, multi-seed validation and agent phase gating (`cd warranty_risk_app && python -m pytest`)
 - [x] Leakage-free evaluation: vehicles split into train / validation / test before any fitting; the GA is fit on train only; model and threshold are chosen on validation; metrics are reported on the untouched test vehicles; `validate()` repeats the whole procedure per seed. Regression tests in `tests/test_leakage_free.py`.
 
 ### Known limitations
@@ -556,7 +560,10 @@ These affect how far the reported metrics can be trusted and should be fixed bef
 
 ---
 
-**Developed by:** Noor-E Jannat, PhD Candidate  
+## Credits
+
+**Original prototype developed by:** Noor-E Jannat, PhD Candidate  
 Industrial & Systems Engineering (ISE) Department, Wayne State University
 
-**Extended by:** Sravani B: Quality Monitoring Agent, live scoring, model registry, validation, shared encoding and fit/transform preprocessing
+**Quality Monitoring Agent extension by:** Sravani Bethelly, Research Assistant, Wayne State University ([github.com/sravanibet](https://github.com/sravanibet))  
+Agent orchestration (Setup, Data, Learning, Operate phases with human confirmation), Gemini 2.5 Flash narration with templated fallback, append-only audit log, config and data validation, live MQTT scoring and alerting, versioned model registry with rollback, leakage-free evaluation and multi-seed validation, shared categorical encoding, fit/transform preprocessing, and the 73-test pytest suite.
